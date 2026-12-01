@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4f0">
+    <title>Focus Timer</title>
+    <link rel="stylesheet" href="src/css/styles.css">
+    <script src="src/js/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Focus Timer home">
+          <span class="brand-mark" aria-hidden="true">◷</span>
+          <span>goodtime</span>
+        </a>
+        <span class="local-note"><span class="status-dot"></span> Your time, on this device</span>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">MAKE ROOM FOR WHAT MATTERS</p>
+        <h1 id="page-title">A little more <span>present.</span></h1>
+        <p class="intro">Choose what you’re doing. We’ll keep track of the time.</p>
+      </section>
+
+      <section class="timer-card" aria-label="Activity timer">
+        <form id="start-form" class="start-form">
+          <label for="activity-input">What are you working on?</label>
+          <div class="activity-entry">
+            <input id="activity-input" name="activity" type="text" maxlength="80"
+              placeholder="e.g. Reading, deep work, a walk" autocomplete="off" required>
+            <button class="button button-primary" type="submit">Start session <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+
+        <div id="session-panel" class="session-panel" hidden>
+          <div class="session-heading">
+            <div>
+              <p class="eyebrow">CURRENT SESSION</p>
+              <h2 id="current-activity"></h2>
+            </div>
+            <span id="session-status" class="session-status"><span class="status-dot"></span> Focusing</span>
+          </div>
+          <p id="timer-display" class="timer-display" role="timer" aria-label="Elapsed time">00:00:00</p>
+          <div class="timer-controls">
+            <button id="pause-button" class="button button-secondary" type="button">Pause</button>
+            <button id="stop-button" class="button button-stop" type="button">Finish session</button>
+          </div>
+          <p class="session-hint">Take your time. You can pause whenever you need.</p>
+        </div>
+      </section>
+
+      <section class="history-section" aria-labelledby="history-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">LOOKING BACK</p>
+            <h2 id="history-title">Your activity log</h2>
+          </div>
+          <div class="total-time"><span id="session-count">0 sessions</span><strong id="total-time">0h 00m</strong></div>
+        </div>
+        <div id="activity-log" class="activity-log" aria-live="polite"></div>
+        <div id="empty-state" class="empty-state">
+          <span class="empty-icon" aria-hidden="true">✳</span>
+          <p>Your story starts with one session.</p>
+          <span>Start a timer and your completed activities will show up here.</span>
+        </div>
+      </section>
+
+      <p id="notice" class="notice" role="status" aria-live="polite"></p>
+      <footer>Small steps count. Keep showing up.</footer>
+    </main>
+  </body>
+</html>
